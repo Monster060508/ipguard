@@ -27,6 +27,8 @@ bash start.sh                           # 后台启动，等健康检查通过�
 建议 **root** 权限（创建 VLAN 子接口、AF_PACKET 原始套接字）。非 root 仍可用内核 ARP
 主路径完成冲突检测，但 VLAN 创建与 CDP/LLDP 采集会降级。
 
+生产部署（系统依赖、systemd、权限、备份与排障）见 [DEPLOY.md](DEPLOY.md)。
+
 首次启动会自动接管已存在的 `eth1.10`（VLAN 10），也可在页面手动添加：
 
 - 名称：`VLAN20-办公区`
@@ -41,6 +43,7 @@ bash start.sh                           # 后台启动，等健康检查通过�
 ```
 ipguard/
 ├── app.py                  # Flask 应用 + REST API
+├── DEPLOY.md               # 部署手册（依赖、权限、systemd、排障）
 ├── core/
 │   ├── db.py               # SQLite（WAL）存储层、建表、索引与迁移
 │   ├── log.py              # 日志配置（logs/app.log，按大小轮转）
