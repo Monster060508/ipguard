@@ -1,0 +1,221 @@
+/* ============================================================
+   业务视图层：总览 / VLAN / 主机 / 冲突 / 事件 / 设置
+   ============================================================ */
+
+/* ---------------- VLAN 行卡片 ---------------- */
+.vlan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+.vlan-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.vlan-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-2); }
+.vlan-card.is-off { opacity: .66; }
+.vlan-card.has-error { border-color: color-mix(in srgb, var(--danger) 45%, var(--border)); }
+.vlan-card-head { display: flex; align-items: center; gap: 8px; }
+.vlan-vid {
+  flex: none; height: 22px; padding: 0 7px;
+  display: inline-flex; align-items: center;
+  font-size: 11px; font-weight: 600; font-family: var(--mono);
+  color: var(--brand); background: var(--brand-weak); border-radius: var(--r-sm);
+}
+.vlan-card-name {
+  flex: 1; min-width: 0;
+  font-size: 14px; font-weight: 600; color: var(--text-strong);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.vlan-card-meta {
+  margin-top: 10px; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px;
+  font-size: 12px; color: var(--text-dim);
+}
+.vlan-card-meta b { color: var(--text-sub); font-weight: 500; font-family: var(--mono); }
+.vlan-card-stats {
+  margin-top: 12px; padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  display: flex; align-items: center; gap: 18px;
+}
+.vlan-card-stats > div { display: flex; align-items: baseline; gap: 4px; }
+.vlan-card-stats b {
+  font-size: 17px; font-weight: 600; color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+}
+.vlan-card-stats em { font-style: normal; font-size: 12px; color: var(--text-dim); }
+.vlan-card-stats .bad b { color: var(--danger); }
+.vlan-card-err {
+  margin-top: 10px; padding: 7px 10px; border-radius: var(--r-sm);
+  font-size: 12px; line-height: 1.5; color: var(--danger);
+  background: var(--danger-weak); word-break: break-all;
+}
+.vlan-card-actions {
+  margin-top: 12px; display: flex; align-items: center; gap: 8px;
+}
+
+/* ---------------- VLAN 列表（表格式） ---------------- */
+.vlan-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  transition: background-color .15s ease;
+}
+.vlan-row:hover { background: var(--surface-2); }
+.vlan-row:last-child { border-bottom: 0; }
+.vlan-row-main { flex: 1; min-width: 0; }
+.vlan-row-sub {
+  margin-top: 4px; display: flex; flex-wrap: wrap; gap: 14px;
+  font-size: 12px; color: var(--text-dim);
+}
+.vlan-row-sub b { color: var(--text-sub); font-weight: 500; font-family: var(--mono); }
+.vlan-row-metrics { display: flex; gap: 20px; flex: none; }
+.vlan-metric { text-align: right; min-width: 52px; }
+.vlan-metric b {
+  display: block; font-size: 16px; font-weight: 600; color: var(--text-strong);
+  font-variant-numeric: tabular-nums; line-height: 1.3;
+}
+.vlan-metric em { font-style: normal; font-size: 11px; color: var(--text-dim); }
+.vlan-metric.bad b { color: var(--danger); }
+.vlan-row-ops { display: flex; gap: 6px; flex: none; }
+
+@media (max-width: 900px) {
+  .vlan-row { flex-wrap: wrap; }
+  .vlan-row-metrics { order: 3; width: 100%; justify-content: flex-start; }
+  .vlan-metric { text-align: left; }
+  .vlan-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------------- 主机详情抽屉 ---------------- */
+.host-hero {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px; border-radius: var(--r-md);
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.host-hero-icon {
+  width: 44px; height: 44px; border-radius: 10px; flex: none;
+  display: grid; place-items: center;
+  background: var(--brand-weak); color: var(--brand);
+}
+.host-hero-icon svg { width: 22px; height: 22px; }
+.host-hero-ip { font-family: var(--mono); font-size: 17px; font-weight: 600; color: var(--text-strong); }
+.host-hero-sub { margin-top: 2px; font-size: 12px; color: var(--text-dim); font-family: var(--mono); }
+
+/* 主机表内的设备识别单元格 */
+.dev-cell { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.dev-cell .tag-soft { flex: none; }
+.dev-cell .ellipsis { min-width: 0; }
+
+/* ---------------- 设置页 ---------------- */
+.setting-block + .setting-block {
+  margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);
+}
+.setting-row {
+  display: flex; align-items: flex-start; gap: 16px; padding: 12px 0;
+}
+.setting-row + .setting-row { border-top: 1px dashed var(--border); }
+.setting-row-main { flex: 1; min-width: 0; }
+.setting-row-title { font-size: 13px; font-weight: 500; color: var(--text-strong); }
+.setting-row-desc { margin-top: 2px; font-size: 12px; color: var(--text-dim); line-height: 1.6; }
+.setting-row-ctrl { flex: none; display: flex; align-items: center; gap: 8px; }
+
+.env-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.env-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; border-radius: var(--r-md);
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.env-icon {
+  width: 30px; height: 30px; border-radius: 8px; flex: none;
+  display: grid; place-items: center;
+  background: var(--surface-3); color: var(--text-sub);
+}
+.env-icon svg { width: 15px; height: 15px; }
+.env-item.ok .env-icon { background: var(--success-weak); color: var(--success); }
+.env-item.err .env-icon { background: var(--danger-weak); color: var(--danger); }
+.env-name { font-size: 13px; color: var(--text); font-weight: 500; }
+.env-val { font-size: 12px; color: var(--text-dim); font-family: var(--mono); }
+
+/* ---------------- 关注 IP ---------------- */
+.watch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.watch-card {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; border-radius: var(--r-md);
+  background: var(--surface-2); border: 1px solid var(--border);
+  transition: border-color .15s ease;
+}
+.watch-card:hover { border-color: var(--border-strong); }
+.watch-card.alarm { border-color: color-mix(in srgb, var(--danger) 40%, var(--border)); background: var(--danger-weak); }
+.watch-card-main { flex: 1; min-width: 0; }
+.watch-ip { font-family: var(--mono); font-size: 14px; font-weight: 600; color: var(--text-strong); }
+.watch-sub { margin-top: 2px; font-size: 12px; color: var(--text-dim); }
+
+/* ---------------- 报告 / 时间范围 ---------------- */
+.range-bar {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.stat-inline {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1px; background: var(--border);
+  border-radius: var(--r-md); overflow: hidden;
+  border: 1px solid var(--border);
+}
+.stat-inline > div {
+  background: var(--surface); padding: 14px 16px;
+}
+.stat-inline .k { font-size: 12px; color: var(--text-dim); }
+.stat-inline .v {
+  margin-top: 6px; font-size: 20px; font-weight: 600; color: var(--text-strong);
+  font-variant-numeric: tabular-nums; line-height: 1.2;
+}
+
+/* ---------------- TDesign 外观微调（商务化） ---------------- */
+.t-button { font-weight: 500; }
+.t-table { font-size: 13px; }
+.t-table thead th {
+  font-weight: 600 !important;
+  color: var(--text-sub) !important;
+  background: var(--surface-2) !important;
+}
+.t-dialog__header { font-weight: 600; }
+.t-form__item label { font-weight: 500; }
+
+/* 命中关键词 */
+mark.hl {
+  padding: 0 2px; border-radius: 2px;
+  background: var(--warning-weak); color: var(--warning);
+  font-weight: 600;
+}
+
+.vlan-row-ops{flex-wrap:nowrap;align-items:center;}
+.vlan-row-ops .t-switch{margin-right:2px;}
+.vlan-row-main .flex-center{flex-wrap:wrap;row-gap:6px;}
+.vlan-row .tag-soft{height:20px;}
+
+/* ---------------- 网络设备（CDP/LLDP）端口列表 ---------------- */
+.port-list { display: flex; flex-direction: column; gap: 8px; }
+.port-item {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 10px 12px; border-radius: var(--r-md);
+  background: var(--surface-2); border: 1px solid var(--border);
+  transition: border-color .15s ease;
+}
+.port-item:hover { border-color: var(--border-strong); }
+.port-item-main {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;
+}
+.port-item-main .mono { font-size: 13px; color: var(--text-strong); }
+.port-item-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+/* ---------------- 列表分页 ---------------- */
+.table-foot { gap: 12px; flex-wrap: wrap; }
+.table-foot .t-pagination { margin-left: auto; }
+.table-foot .t-pagination__total { display: none; }
+
+@media (max-width: 720px) {
+  .t-table { font-size: 12px; }
+  .table-foot { justify-content: center; }
+  .table-foot .t-pagination { margin-left: 0; }
+}

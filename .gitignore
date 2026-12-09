@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# 运行期数据与日志
+data/
+logs/
+run.pid
+run.log
+geckodriver.log
+
+# 编辑器 / 备份
+.idea/
+.vscode/
+*.bak-*
